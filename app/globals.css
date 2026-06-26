@@ -1,26 +1,323 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap");
+
 @import "tailwindcss";
 
+/* ============================================
+   ROOT VARIABLES & BASE STYLES
+   ============================================ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --eco-dark: #1f3a2c;
+  --eco-text: #2c4238;
+  --eco-muted: #5e7a6b;
+  --eco-primary: #329f6b;
+  --eco-secondary: #57c793;
+  --eco-light: #e6f2eb;
+  --eco-bg: #f5faf7;
+  
+  --bg-white: #ffffff;
+  
+  --text-dark: #1f3a2c;
+  --text-muted: #5e7a6b;
+  --text-light: #f5faf7;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--eco-bg);
+  color: var(--text-dark);
+  font-family: "Quicksand", system-ui, sans-serif;
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* ============================================
+   CUSTOM SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--eco-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--eco-primary);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--eco-dark);
+}
+
+/* ============================================
+   TYPOGRAPHY UTILITIES
+   ============================================ */
+.font-display {
+  font-family: "Outfit", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.font-body {
+  font-family: "Quicksand", system-ui, sans-serif;
+}
+
+.font-accent {
+  font-family: "Outfit", system-ui, sans-serif;
+  letter-spacing: 0.1em;
+}
+
+.section-title {
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--eco-dark);
+}
+
+@media (min-width: 768px) {
+  .section-title {
+    font-size: 3rem;
+  }
+}
+
+.section-subtitle {
+  color: var(--eco-primary);
+  font-family: "Outfit", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+/* ============================================
+   COMPONENT STYLES (Organic Theme)
+   ============================================ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2.25rem;
+  border-radius: 9999px; /* Fully rounded for organic feel */
+  font-weight: 600;
+  font-family: "Outfit", sans-serif;
+  color: #ffffff;
+  background-color: var(--eco-primary);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 20px -6px rgba(50, 159, 107, 0.4);
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--eco-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px -8px rgba(31, 58, 44, 0.5);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2.25rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-family: "Outfit", sans-serif;
+  color: var(--eco-primary);
+  background-color: transparent;
+  border: 2px solid var(--eco-primary);
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.btn-outline:hover {
+  background-color: var(--eco-light);
+  color: var(--eco-dark);
+  border-color: var(--eco-dark);
+}
+
+.card {
+  border-radius: 24px; /* Soft, large radius */
+  padding: 2.5rem;
+  background-color: #ffffff;
+  border: none;
+  box-shadow: 0 10px 40px -10px rgba(50, 159, 107, 0.08);
+  transition: all 0.4s ease;
+}
+
+.card:hover {
+  box-shadow: 0 20px 50px -15px rgba(50, 159, 107, 0.15);
+  transform: translateY(-6px);
+}
+
+.card-gray {
+  background-color: var(--eco-light);
+  box-shadow: none;
+}
+
+/* Layout helpers */
+.section-padding {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .section-padding {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-padding {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .section-padding {
+    padding-left: 5rem;
+    padding-right: 5rem;
+  }
+}
+
+.container-max {
+  max-width: 76rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+.nav-link {
+  position: relative;
+  color: var(--eco-text);
+  font-family: "Outfit", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  padding: 6px 12px;
+  text-decoration: none;
+  border-radius: 20px;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--eco-dark);
+  background-color: var(--eco-light);
+}
+
+/* ============================================
+   REVIEW CAROUSEL
+   ============================================ */
+@keyframes scroll-track {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.reviews-track {
+  display: flex;
+  gap: 2rem;
+  animation: scroll-track 45s linear infinite;
+  padding: 1rem 1.5rem;
+}
+
+.reviews-track:hover {
+  animation-play-state: paused;
+}
+
+/* ============================================
+   GALLERY HOVER EFFECTS
+   ============================================ */
+.gallery-item {
+  overflow: hidden;
+  border-radius: 24px; /* Organic roundness */
+  cursor: pointer;
+  box-shadow: 0 10px 30px -10px rgba(50, 159, 107, 0.15);
+}
+
+.gallery-item img {
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+.gallery-overlay {
+  transition: opacity 0.4s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1 !important;
+}
+
+/* ============================================
+   FORM STYLES
+   ============================================ */
+.input-field {
+  background: #ffffff;
+  border: 1px solid #c8e0d4;
+  border-radius: 12px;
+  color: var(--text-dark);
+  outline: none;
+  transition: all 0.3s ease;
+  width: 100%;
+  padding: 16px 20px;
+  font-family: "Quicksand", sans-serif;
+  font-size: 1rem;
+  box-shadow: inset 0 2px 4px 0 rgba(50, 159, 107, 0.02);
+}
+
+.input-field::placeholder {
+  color: #8bb39c;
+}
+
+.input-field:focus {
+  border-color: var(--eco-secondary);
+  box-shadow: 0 0 0 4px rgba(87, 199, 147, 0.2);
+}
+
+/* ============================================
+   ORGANIC WAVES (Utility)
+   ============================================ */
+.wave-divider {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  transform: translateY(1px); /* Prevent sub-pixel gaps */
+}
+
+.wave-divider svg {
+  position: relative;
+  display: block;
+  width: calc(100% + 1.3px);
+  height: 60px;
+}
+
+@media (min-width: 768px) {
+  .wave-divider svg {
+    height: 100px;
+  }
+}
+
+::selection {
+  background: var(--eco-secondary);
+  color: #ffffff;
 }

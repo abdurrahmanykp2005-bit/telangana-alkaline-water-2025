@@ -1,0 +1,26 @@
+{
+  "name": "Telangana Alkaline Water",
+  "short_name": "TG Water",
+  "description": "Premium alkaline water delivery in Zaheerabad, Telangana",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#03080F",
+  "theme_color": "#00D4FF",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ],
+  "categories": ["food", "shopping"],
+  "lang": "en-IN"
+}
